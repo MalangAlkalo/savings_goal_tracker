@@ -93,7 +93,7 @@ def main():
             if savings_percentage >= 100:
                 print("Congratulations! You have done it!")
             elif savings_percentage > 50:
-                print("You are almost at the finish line.")
+                print("You are almost at the finish line.Keep going.")
             else:
                 print("You are right track towards yours savings goal.")
         elif choice == "5":
