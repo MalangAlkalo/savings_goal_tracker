@@ -13,3 +13,7 @@ The main objective of this project is to apply introductory programming concepts
 ## Project Videos
 
 Demo: [Watch Demo](https://youtu.be/pcsGv8TT6wI)
+
+Walkthrough: [Watch Walkthrough](https://youtu.be/-5olI1h10Ds)
+
+Status: Ready for review
