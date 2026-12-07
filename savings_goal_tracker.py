@@ -1,9 +1,8 @@
 """
-Purpose:
-This program simulates personal banking and emergency savings goal tracker. It allow a user to conduct deposits and/or withdrawals,
-manage their acount balances, monitor their savings goals, and view their entire transactions and savings report.  
+Purpose: This program simulates a personal banking and savings goal tracker. It allows a user to conduct deposits and/or withdrawals,
+manage their account balances, monitor their savings goals, and view their entire transactions and savings report.
 """
-# Function defination: get_valid_amount() Ask user and validate a positive money amount - return valid float
+# get_valid_amount() Ask user for a validated amount. It returns the amount in float. 
 def get_valid_amount(prompt):
     while True:
         try:
@@ -15,27 +14,41 @@ def get_valid_amount(prompt):
         except ValueError:
             print("Invalid amount. Please enter a number.")
 
-# Function Defination: deposit() adds money to current balance - return updated balance
+# deposit() adds amount to the current balance - return updated balance
 def deposit_money(balance, amount):
     balance = balance + amount
     return balance
 
-# Function Defination: withdraw() Subtract only if sufficient funds exist - return updated or unchanged balance
+# withdraw() Subtract amount from the current balance - return updated or unchanged balance
 def withdraw_money(balance, amount):
     balance = balance - amount
     return balance
-# Function Defination: check_savings_progress() compute progress in percent, subtract balance from savings goal, and return both
+# check_savings_progress() computes progress in percent, subtracts balance from savings goal, and returns savings percent and remaining goal
 def check_savings_progress(balance, goal):
-    savings_percentage = (balance / goal) * 100
+    savings_percentage = (balance/goal) * 100
     remaining_goal = goal - balance
     if remaining_goal < 0:
         remaining_goal = 0
     return savings_percentage, remaining_goal
-# Function Defination: display_history() diplay transactions history by appending all transactions in tuples within a list in main.
+# display_history() when invoke in the main function displays transaction history by appending all transactions in tuples within a list.
 def display_history(transactions):
-    pass
-# Function Defination - this functions display the menu options
+    if len(transactions) == 0:
+        print("No transactions yet.")
+    else:
+        total_deposits = 0.00
+        total_withdrawals = 0.00
+        
+        for transaction_type, transaction_amount in transactions:
+            print(f"{transaction_type}: ${transaction_amount:.2f}")
+            if transaction_type == "Deposit":
+                total_deposits = total_deposits + transaction_amount
+            elif transaction_type == "Withdrawal":
+                total_withdrawals = total_withdrawals + transaction_amount
+        print(f"Total Deposits: ${total_deposits:.2f}")
+        print(f"Total Withdrawals: ${total_withdrawals:.2f}")
+# display_menu() displays the menu options for the user to select
 def display_menu():
+    print()
     print("----------MAIN MENU---------\n")
     print("1. Deposit Money")
     print("2. Withdraw Money")
@@ -45,77 +58,62 @@ def display_menu():
     print("6. Exit\n")
     print("----------------------------")
 
-# Function Definition: Main() Control the program and coordinate the other functions.
+# Main() controls the entire program and coordinates with other functions.
 
 def main():
     balance = 0
-    transaction = []
-    print("Welcome to your personal savings goal tracker!\n")
+    transactions = []
+    print("Welcome to your personal banking and savings goal tracker!\n")
     while True:
-        try:
-            savings_goal = float(input("Enter your Savings Goal: "))
-            if savings_goal > 0:
-                print(f"Starting Balance: ${balance:.2f}")
-                print(f"Savings Goal: ${savings_goal:.2f}\n")
-                break 
-            else:
-                print("Amount must be greater than zero. Try again.")
-        except ValueError:
-            print("Invalid entry. Please enter a number.")
-    
-    
+        savings_goal = get_valid_amount("Enter your savings Goal: ")
+        print(f"Starting Balance: ${balance:.2f}")
+        print(f"Savings Goal: ${savings_goal:.2f}\n")
+        break
+        
     while True:
         display_menu()
         print()
         choice = input("Choose an option (1-6): ")
+        print()
         if choice == "1":
             amount = get_valid_amount("Enter deposit amount: ")
             balance = deposit_money(balance, amount)
+            transactions.append(("Deposit", amount))
             print("Deposit Successful!")
-            print(f"New Balance: ${balance:.2f}")
+            print(f"Current Balance: ${balance:.2f}")
         elif choice == "2":
             amount = get_valid_amount("Enter withdraw amount: ")
             if balance >= amount:
                 balance = withdraw_money(balance, amount)
+                transactions.append(("Withdrawal", amount))
                 print("Withdrawal Successful!")
-                print(f"New Balance: ${balance:.2f}")
+                print(f"Current Balance: ${balance:.2f}")
             else:
                 print("Insufficient Balance!")
         elif choice == "3":
             print(f"Your Current Balance is: ${balance:.2f}")
         elif choice == "4":
             savings_percentage, remaining_goal = check_savings_progress(balance, savings_goal)
-            print("------Savings Report-----")
-            print(f"Current Balance: ${balance}")
-            print(f"Savings Goal: ${savings_goal}")
-            print(f"Amount Remaining: ${remaining_goal}")
-            print(f"Progress: {savings_percentage}%")
+            print("------Savings Report-----\n\n")
+            print(f"Current Balance: ${balance:.2f}")
+            print(f"Savings Goal: ${savings_goal:.2f}")
+            print(f"Amount Remaining: ${remaining_goal:.2f}")
+            print(f"Progress: {savings_percentage:.2f}%")
+            print()
             if savings_percentage >= 100:
-                print("Congratulations! You have done it!")
+                print("Congratulations! Savings goal achieved!")
             elif savings_percentage > 50:
-                print("You are almost at the finish line.Keep going.")
+                print("Keep going. You're getting closer to your savings goal.")
             else:
-                print("You are right track towards yours savings goal.")
+                print("Keep saving towards your goal!")
         elif choice == "5":
-            pass
+            print("------Transaction History-----\n\n")
+            display_history(transactions)
+            print(f"Current Balance: ${balance:.2f}\n")
         elif choice == "6":
             break
         else:
             print("Invalid option. Please choose option (1-6).")
-    print("Thank you for using Savings Goal Tracker!")
+    print("Thank you for using Personal Banking and Savings Goal Tracker.")
                 
-main()   
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+main()  
