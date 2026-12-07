@@ -9,3 +9,7 @@ The application simulates basic personal banking operations, allowing users to d
 The project demonstrates fundamental computer science concepts, including functions, conditional statements, loops, lists, tuples, exception handling, and user input validation.
 
 The main objective of this project is to apply introductory programming concepts to a practical financial management while developing problem-solving and software development skills.
+
+## Project Videos
+
+Demo: [Watch Demo](https://youtu.be/pcsGv8TT6wI)
